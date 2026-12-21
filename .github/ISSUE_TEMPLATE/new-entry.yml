@@ -1,0 +1,87 @@
+name: New entry
+description: Suggest a project, dataset or paper for Awesome Edge Robot Perception.
+title: "Add <name> to <section>"
+labels: ["new entry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an entry. Please check the [contribution guidelines](https://github.com/darg-labs/awesome-edge-robot-perception/blob/main/CONTRIBUTING.md) first: an entry must be open, relevant, active (updated in roughly the last 24 months) or a reference work, and substantive. Search the README and the open issues to make sure it isn't already listed or suggested.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The project's own name.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The canonical home, usually the repository. Not a marketing page or a waitlist.
+      placeholder: "https://github.com/owner/repo"
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - "Core libraries"
+        - "Visual place recognition and loop closure"
+        - "Local features and matching"
+        - "Visual and visual-inertial SLAM and odometry"
+        - "LiDAR odometry and mapping"
+        - "Point clouds and 3D mapping"
+        - "Event cameras"
+        - "Depth, stereo and range sensors"
+        - "Tactile sensing"
+        - "Calibration and fiducials"
+        - "Edge inference runtimes"
+        - "Model conversion and optimisation"
+        - "Perception models for edge devices"
+        - "Annotation and labelling"
+        - "Logging, visualisation and evaluation"
+        - "Benchmarks and datasets"
+        - "Papers"
+        - "Related lists"
+        - "A new section (explain below)"
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: The licence of the code, and of the weights or data if they differ. Say so if there is no licence file or the licence restricts commercial use.
+      placeholder: "Apache-2.0 (code); CC BY-NC 4.0 (weights)"
+    validations:
+      required: true
+  - type: input
+    id: activity
+    attributes:
+      label: Last activity
+      description: The date of the latest commit or release, with a link. If it is older than the activity rule allows, say why it is a reference work.
+      placeholder: "2026-11-30, https://github.com/owner/repo/commits/main"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it fits
+      description: What it is and why it belongs in this section, in two or three sentences. Neutral and factual, no benchmark claims.
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Proposed entry line
+      description: One factual sentence ending with a period, in the list's format.
+      placeholder: "- [Name](https://link) - One factual sentence ending with a period."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I opened the link and checked that the description is accurate.
+          required: true
+        - label: I am affiliated with this project (maintainer, employee or similar).

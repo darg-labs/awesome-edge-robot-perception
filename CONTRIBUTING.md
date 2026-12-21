@@ -26,6 +26,10 @@ An entry must meet all of the following:
 
 Entries are ordered alphabetically by name within each section, ignoring case. Place your entry in the right position; do not append it to the end of a section.
 
+## Suggest an entry without a pull request
+
+If you don't want to open a pull request, use the [New entry](https://github.com/darg-labs/awesome-edge-robot-perception/issues/new?template=new-entry.yml) issue form: give the name, link, licence, last activity and why it fits. Issues labelled [`good first issue`](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and [`help wanted`](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22help+wanted%22) are review and curation tasks that need no code; they are also on the [Darg Labs roadmap](https://github.com/orgs/darg-labs/projects/1).
+
 ## Pull requests
 
 - **One entry per pull request.** This keeps review focused. Fixes to several existing entries (for example several broken links) may be grouped.
