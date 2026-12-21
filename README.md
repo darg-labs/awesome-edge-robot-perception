@@ -1,10 +1,29 @@
+<p align="center"><img src="assets/banner.svg" alt="awesome-edge-robot-perception: Real-time robot perception on CPUs and embedded hardware. A camera on a small CPU board scans a point cloud in its view and boxes a detected object." width="100%"></p>
+
 # Awesome Edge Robot Perception
 
-A curated list of open source libraries, inference runtimes, labelling tools, datasets and papers for real-time robot perception on CPUs and embedded hardware.
+**A curated list of open source libraries, inference runtimes, labelling tools, datasets and papers for real-time robot perception on CPUs and embedded hardware.**
+
+[![Links](https://github.com/darg-labs/awesome-edge-robot-perception/actions/workflows/links.yml/badge.svg)](https://github.com/darg-labs/awesome-edge-robot-perception/actions/workflows/links.yml)
+
+[Contents](#contents) · [Disclosure](#disclosure) · [Contributing](#contributing) · [Suggest an entry](https://github.com/darg-labs/awesome-edge-robot-perception/issues/new?template=new-entry.yml) · [Discussions](https://github.com/orgs/darg-labs/discussions) · [Data (CSV)](data/corpus.csv)
+
+**Part of the Darg Labs physical-AI corpus.** The other six lists: [Robot foundation models](https://github.com/darg-labs/awesome-robot-foundation-models) · [Robot learning environments](https://github.com/darg-labs/awesome-robot-learning-environments) · [Robot safety](https://github.com/darg-labs/awesome-robot-safety) · [Spatial agent simulation](https://github.com/darg-labs/awesome-spatial-agent-simulation) · [Industrial AI](https://github.com/darg-labs/awesome-industrial-ai) · [Warehouse simulation](https://github.com/darg-labs/awesome-warehouse-simulation).
 
 A robot has to work out where it is and what is around it from cameras, depth sensors, LiDAR, event cameras and touch, and it usually has to do so on a small computer with a fixed power budget. **Visual place recognition** tells a robot that it has been somewhere before, which closes loops in **SLAM and odometry** pipelines that track its pose from cameras, inertial sensors or LiDAR. **Point-cloud and mapping libraries** turn range data into maps a planner can use. **Event cameras** report per-pixel brightness changes with microsecond latency, and **tactile sensors** measure contact. Learned models for depth, features and detection are deployed through **edge inference runtimes** that target CPUs, mobile GPUs and NPUs. This list collects open projects in each of these areas, together with calibration and labelling tools, public datasets (several of which carry non-commercial licences) and the papers behind them.
 
 Entries are ordered alphabetically within each section. Licence notes are given where a project or dataset is not under an OSI-approved licence. A machine-readable copy of the list, with GitHub metadata, is in [data/corpus.csv](data/corpus.csv).
+
+**Legend.** Notes in brackets at the end of an entry:
+
+| Note | Meaning |
+|---|---|
+| *(maintained by the list authors)* | A Darg Labs project or list; see [Disclosure](#disclosure). |
+| *(archived)* | The repository is read-only; it is kept as a reference work. |
+| *non-commercial* | The code, weights or data may not be used commercially. Check the terms before use. |
+| *no licence file* | The repository has no licence file, so reuse rights are unclear; ask the authors. |
+| *AGPL-3.0, GPL, LGPL* | Copyleft licences: derived works, and for the AGPL network use, must be shared under the same licence. |
+| *CC BY, CC BY-SA* | Dataset licences that allow commercial use with attribution (and, for SA, share-alike). |
 
 ## Contents
 
@@ -29,12 +48,16 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Core libraries
 
+*General libraries for geometry, optimisation and image processing that most perception stacks build on.*
+
 - [Ceres Solver](https://github.com/ceres-solver/ceres-solver) - C++ library for modelling and solving large non-linear least-squares problems, used for bundle adjustment, pose-graph optimisation and calibration.
 - [GTSAM](https://github.com/borglab/gtsam) - C++ library with Python bindings for smoothing and mapping with factor graphs, including IMU preintegration and incremental solvers.
 - [Kornia](https://github.com/kornia/kornia) - Differentiable computer-vision library for PyTorch with image transforms, epipolar geometry, feature detection and matching.
 - [OpenCV](https://github.com/opencv/opencv) - Computer-vision library with image processing, camera calibration, stereo matching, feature detection, fiducial markers and a DNN inference module.
 
 ## Visual place recognition and loop closure
+
+*Methods that recognise a previously visited place, used to close loops in SLAM.*
 
 - [AnyLoc](https://github.com/AnyLoc/AnyLoc) - Place recognition method that aggregates dense features from self-supervised foundation models such as DINOv2 without place-recognition-specific training.
 - [BoQ](https://github.com/amaralibey/Bag-of-Queries) - Place recognition model that learns a bag of global queries which cross-attend to local image features to form a global descriptor.
@@ -51,6 +74,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Local features and matching
 
+*Keypoint detectors, descriptors and matchers for finding correspondences between images.*
+
 - [LightGlue](https://github.com/cvg/LightGlue) - Learned local-feature matcher that adapts its depth and width to the difficulty of each image pair, with SuperPoint, DISK and ALIKED features.
 - [LoFTR](https://github.com/zju3dv/LoFTR) - Detector-free matcher that produces semi-dense correspondences between two images with a transformer.
 - [SuperGlue](https://github.com/magicleap/SuperGluePretrainedNetwork) - Pretrained graph neural network that matches SuperPoint keypoints between image pairs (academic non-commercial research licence).
@@ -58,6 +83,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 - [XFeat](https://github.com/verlab/accelerated_features) - Lightweight keypoint detector and descriptor designed for real-time use on CPUs and embedded devices, with sparse and semi-dense matching.
 
 ## Visual and visual-inertial SLAM and odometry
+
+*Systems that track a camera's pose, with or without an IMU, and build a map.*
 
 - [AirSLAM](https://github.com/sair-lab/AirSLAM) - Point-and-line visual SLAM system for changing illumination, with learned feature detection and matching accelerated by TensorRT.
 - [Basalt](https://gitlab.com/VladyslavUsenko/basalt) - Visual-inertial odometry and mapping with non-linear factor recovery, plus calibration tools for cameras and IMUs.
@@ -74,6 +101,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## LiDAR odometry and mapping
 
+*Odometry and SLAM pipelines for laser scanners.*
+
 - [Cartographer](https://github.com/cartographer-project/cartographer) - Real-time 2D and 3D SLAM library for laser scanners and IMUs with submap-based loop closure.
 - [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) - LiDAR-inertial odometry that registers raw points to the map through an iterated Kalman filter and an incremental k-d tree.
 - [FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2) - Direct LiDAR-inertial-visual odometry that fuses all three sensors in an error-state iterated Kalman filter.
@@ -84,6 +113,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 - [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox) - 2D laser SLAM for ROS with lifelong mapping, localisation in existing maps and map merging.
 
 ## Point clouds and 3D mapping
+
+*Libraries for processing range data and building volumetric maps.*
 
 - [Bonxai](https://github.com/facontidavide/Bonxai) - C++ library for sparse, unbounded hierarchical voxel grids that store volumetric data in a fraction of the memory of a dense grid.
 - [nvblox](https://github.com/nvidia-isaac/nvblox) - GPU-accelerated reconstruction of TSDF, ESDF and mesh maps from depth images and LiDAR for robot navigation.
@@ -98,6 +129,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Event cameras
 
+*Drivers, simulators and algorithms for cameras that report per-pixel brightness changes.*
+
 - [dv-processing](https://gitlab.com/inivation/dv/dv-processing) - C++ and Python library from iniVation with event-stream data structures, filters, accumulators, camera input and file I/O.
 - [E2VID](https://github.com/uzh-rpg/rpg_e2vid) - Recurrent network that reconstructs intensity video from an event stream.
 - [ESIM](https://github.com/uzh-rpg/rpg_esim) - Event camera simulator that renders synthetic events, frames and IMU data from 3D scenes and camera trajectories.
@@ -109,6 +142,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 - [Tonic](https://github.com/neuromorphs/tonic) - Python package for downloading event-based datasets and applying event transforms, in the style of torchvision.
 
 ## Depth, stereo and range sensors
+
+*SDKs for depth cameras and LiDARs, and models that estimate depth from images.*
 
 - [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) - Monocular depth estimation models from small to giant (the small model is Apache-2.0; base, large and giant models are CC BY-NC 4.0, non-commercial).
 - [DepthAI Core](https://github.com/luxonis/depthai-core) - C++ library with Python bindings for Luxonis OAK cameras, which run stereo depth and neural networks on the device.
@@ -122,6 +157,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Tactile sensing
 
+*Sensors, drivers and simulators for touch.*
+
 - [9DTact](https://github.com/linchangyi1/9DTact) - Open hardware design and code for a compact vision-based tactile sensor that reconstructs 3D contact shape and estimates 6D force.
 - [GelSight robotics SDK](https://github.com/gelsightinc/gsrobotics) - Python code for GelSight Mini tactile sensors covering live view, recording, depth estimation, point clouds and marker tracking.
 - [ReSkin](https://github.com/raunaqbhirangi/reskin_sensor) - Python library for reading data from ReSkin magnetic tactile skins, with blocking and background collection modes.
@@ -131,6 +168,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Calibration and fiducials
 
+*Tools for calibrating cameras, IMUs and LiDARs, and for detecting fiducial markers.*
+
 - [allan_variance_ros](https://github.com/ori-drs/allan_variance_ros) - ROS tool that computes Allan deviation plots from IMU recordings to estimate noise parameters for visual-inertial estimators.
 - [AprilTag](https://github.com/AprilRobotics/apriltag) - C library for detecting AprilTag fiducial markers and estimating their pose, with no external dependencies.
 - [direct_visual_lidar_calibration](https://github.com/koide3/direct_visual_lidar_calibration) - Target-less camera-LiDAR extrinsic calibration that aligns images with dense point clouds by mutual information.
@@ -138,6 +177,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 - [SensorsCalibration](https://github.com/PJLab-ADG/SensorsCalibration) - Toolbox of target-based and target-less calibration tools for cameras, LiDARs, radars and IMUs on vehicles.
 
 ## Edge inference runtimes
+
+*Runtimes that execute trained models on CPUs, mobile GPUs, NPUs and microcontrollers.*
 
 - [ExecuTorch](https://github.com/pytorch/executorch) - PyTorch's runtime for on-device inference on mobile, embedded and microcontroller targets, with CPU, GPU and NPU back ends.
 - [HailoRT](https://github.com/hailo-ai/hailort) - Runtime library, Python bindings and command-line tool for Hailo AI accelerators (MIT; the GStreamer plugin is LGPL-2.1).
@@ -153,6 +194,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Model conversion and optimisation
 
+*Tools for converting, quantising and slimming models for deployment.*
+
 - [jetson-inference](https://github.com/dusty-nv/jetson-inference) - Guide and library for deploying image classification, detection, segmentation and pose models with TensorRT on NVIDIA Jetson.
 - [Model Optimizer](https://github.com/NVIDIA/Model-Optimizer) - NVIDIA library for quantisation, pruning, distillation and sparsity that prepares models for TensorRT and other deployment frameworks.
 - [NNCF](https://github.com/openvinotoolkit/nncf) - Neural Network Compression Framework for post-training quantisation, quantisation-aware training and pruning for OpenVINO inference.
@@ -162,6 +205,9 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Perception models for edge devices
 
+*Detection, segmentation and pose models and pipelines sized for on-device use.*
+
+- [aumrie](https://github.com/darg-labs/aumrie) - Kitchen and pantry perception that runs a pose trigger and a local open vision-language model on CPU to log items taken from and put back at a fridge or pantry door and keep a live inventory; an early prototype with no accuracy evaluation yet (maintained by the list authors).
 - [D-FINE](https://github.com/Peterande/D-FINE) - Real-time DETR-style object detector that refines boxes as fine-grained probability distributions.
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe) - Cross-platform framework and ready-made on-device solutions for face, hand and pose landmarks, object detection and segmentation.
 - [MobileSAM](https://github.com/ChaoningZhang/MobileSAM) - Segment Anything model with a distilled lightweight image encoder for mobile and CPU inference.
@@ -170,6 +216,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 - [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) - Anchor-free YOLO object detector with deployment examples for ONNX Runtime, TensorRT, ncnn and OpenVINO.
 
 ## Annotation and labelling
+
+*Tools for labelling images, video and point clouds.*
 
 - [CVAT](https://github.com/cvat-ai/cvat) - Web-based annotation tool for images, video and 3D point clouds, with tracking, model-assisted labelling and many export formats.
 - [Datumaro](https://github.com/open-edge-platform/datumaro) - Dataset management framework for converting, filtering, merging and validating annotated computer-vision datasets.
@@ -183,6 +231,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Logging, visualisation and evaluation
 
+*Formats, viewers and metrics for recorded robot data and trajectories.*
+
 - [evo](https://github.com/MichaelGrupp/evo) - Python package for evaluating odometry and SLAM trajectories, with absolute and relative pose error metrics and plotting.
 - [Lichtblick](https://github.com/lichtblick-suite/lichtblick) - Visualisation and debugging tool for robotics data from ROS bags, MCAP files and live connections.
 - [MCAP](https://github.com/foxglove/mcap) - Container file format for timestamped, multi-channel pub/sub and robotics data, with libraries in several languages.
@@ -191,6 +241,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 - [rosbags](https://gitlab.com/ternaris/rosbags) - Pure Python library for reading, writing and converting ROS 1 and ROS 2 bag files without a ROS installation.
 
 ## Benchmarks and datasets
+
+*Public sensor datasets and benchmark suites; many are non-commercial.*
 
 - [4Seasons](https://cvg.cit.tum.de/data/datasets/4seasons-dataset) - Multi-season driving dataset with stereo images, IMU and ground-truth poses for visual odometry and relocalisation (CC BY-NC-SA 4.0, non-commercial).
 - [DSEC](https://dsec.ifi.uzh.ch/) - Stereo event camera dataset for driving, with RGB cameras, LiDAR, GPS and disparity and optical-flow ground truth (CC BY-SA 4.0).
@@ -209,6 +261,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Papers
 
+*Papers behind the main methods, tools and benchmarks on this list.*
+
 - [AnyLoc: Towards Universal Visual Place Recognition](https://arxiv.org/abs/2308.00688) - Paper showing that aggregated features from self-supervised foundation models give place recognition across indoor, aerial and underwater domains.
 - [Event-based Vision: A Survey](https://arxiv.org/abs/1904.08405) - Survey of event camera principles, sensors, algorithms and applications.
 - [FAST-LIO2: Fast Direct LiDAR-inertial Odometry](https://arxiv.org/abs/2107.06829) - Paper on direct registration of raw LiDAR points with an incremental k-d tree for LiDAR-inertial odometry.
@@ -222,6 +276,8 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Related lists
 
+*Other curated lists that overlap with this one.*
+
 - [Awesome Edge AI](https://github.com/wangxb96/Awesome-EdgeAI) - Papers and resources on data, model and system optimisation for edge AI, from an accompanying survey.
 - [Awesome LIDAR](https://github.com/szenergy/awesome-lidar) - LiDAR manufacturers, datasets, point-cloud processing libraries and papers.
 - [Awesome Robotics Libraries](https://github.com/jslee02/awesome-robotics-libraries) - Robotics libraries and software, including simulators, SLAM and planning.
@@ -233,12 +289,16 @@ Entries are ordered alphabetically within each section. Licence notes are given 
 
 ## Disclosure
 
-Entries marked "(maintained by the list authors)" are maintained by Darg Labs, which also maintains this list. They are held to the same inclusion criteria as every other entry and are not given priority in ordering.
+Darg Labs maintains this list and the six other lists in its physical-AI corpus, linked at the top. Entries marked "(maintained by the list authors)" are Darg Labs work: [aumrie](https://github.com/darg-labs/aumrie), under Perception models for edge devices, and the sibling list Awesome Warehouse Simulation, under Related lists. They are held to the same inclusion criteria as every other entry and are not given priority in ordering.
 
 ## Contributing
 
-Contributions are welcome. Please read the [contribution guidelines](CONTRIBUTING.md) first.
+Contributions are welcome. Please read the [contribution guidelines](CONTRIBUTING.md) first. To suggest an entry without a pull request, use the [New entry form](https://github.com/darg-labs/awesome-edge-robot-perception/issues/new?template=new-entry.yml). Review and curation tasks that need no code are labelled [good first issue](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and are on the [Darg Labs roadmap](https://github.com/orgs/darg-labs/projects/1). Questions and ideas are welcome in [Darg Labs Discussions](https://github.com/orgs/darg-labs/discussions), where the [track threads](https://github.com/orgs/darg-labs/discussions/9) group contributor paths by topic.
 
 ## License
 
 To the extent possible under law, the contributors have waived all copyright and related rights to this list under [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). Linked projects and datasets keep their own licences.
+
+---
+
+<sub>A Darg Labs list · Scotland, UK · <a href="https://github.com/darg-labs">github.com/darg-labs</a> · part of the Darg Labs physical-AI corpus</sub>

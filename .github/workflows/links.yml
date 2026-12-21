@@ -28,6 +28,7 @@ jobs:
             --retry-wait-time 10
             --timeout 30
             --user-agent "Mozilla/5.0 (compatible; link-check)"
+            --exclude "/issues/new"
             README.md CONTRIBUTING.md
           fail: true
         env:
