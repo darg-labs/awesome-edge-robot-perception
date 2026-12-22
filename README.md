@@ -4,7 +4,7 @@
 
 **A curated list of open source libraries, inference runtimes, labelling tools, datasets and papers for real-time robot perception on CPUs and embedded hardware.**
 
-[![Links](https://github.com/darg-labs/awesome-edge-robot-perception/actions/workflows/links.yml/badge.svg)](https://github.com/darg-labs/awesome-edge-robot-perception/actions/workflows/links.yml)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Links](https://github.com/darg-labs/awesome-edge-robot-perception/actions/workflows/links.yml/badge.svg)](https://github.com/darg-labs/awesome-edge-robot-perception/actions/workflows/links.yml)
 
 [Contents](#contents) · [Disclosure](#disclosure) · [Contributing](#contributing) · [Suggest an entry](https://github.com/darg-labs/awesome-edge-robot-perception/issues/new?template=new-entry.yml) · [Discussions](https://github.com/orgs/darg-labs/discussions) · [Data (CSV)](data/corpus.csv)
 
