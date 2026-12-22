@@ -26,6 +26,13 @@ An entry must meet all of the following:
 
 Entries are ordered alphabetically by name within each section, ignoring case. Place your entry in the right position; do not append it to the end of a section.
 
+## Where to start
+
+- **No code needed.** Issues labelled [`good first issue`](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22good+first+issue%22) are small curation tasks: add a named set of entries to one section, add the papers behind existing entries, or check licences. Each issue says which section to edit and which candidates to check first.
+- **Bigger curation tasks** are labelled [`help wanted`](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22help+wanted%22): a new section, or an audit across a whole section.
+- Every issue in this repository carries the [`track: curation`](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22track%3A+curation%22) label, the no-code track that runs across all Darg Labs repositories, and is on the [Darg Labs roadmap](https://github.com/orgs/darg-labs/projects/1) with its size and priority.
+- Claim an issue by commenting on it, so two people do not do the same work.
+
 ## Suggest an entry without a pull request
 
 If you don't want to open a pull request, use the [New entry](https://github.com/darg-labs/awesome-edge-robot-perception/issues/new?template=new-entry.yml) issue form: give the name, link, licence, last activity and why it fits. Issues labelled [`good first issue`](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and [`help wanted`](https://github.com/darg-labs/awesome-edge-robot-perception/issues?q=is%3Aopen+label%3A%22help+wanted%22) are review and curation tasks that need no code; they are also on the [Darg Labs roadmap](https://github.com/orgs/darg-labs/projects/1).
