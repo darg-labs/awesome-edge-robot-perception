@@ -297,6 +297,8 @@ Contributions are welcome. Please read the [contribution guidelines](CONTRIBUTIN
 
 ## License
 
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
+
 To the extent possible under law, the contributors have waived all copyright and related rights to this list under [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/). Linked projects and datasets keep their own licences.
 
 ---
